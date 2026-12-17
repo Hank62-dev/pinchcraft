@@ -52,6 +52,10 @@ describe('structure', () => {
       expect(deserialize(bad)).toBeNull();
     }
   });
+  it('công trình mẫu là một cụm liền, nhấc lên không bị vỡ', () => {
+    const v = sampleStructure();
+    expect(connectedGroup(v, '0,0,0').size).toBe(v.size);
+  });
   it('đo kích thước', () => {
     expect(measure(build(c(-1, 0, 0), c(2, 3, 0)))).toEqual(c(4, 4, 1));
   });

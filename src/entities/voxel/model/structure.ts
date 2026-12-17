@@ -142,8 +142,8 @@ export function sampleStructure(): Voxels {
       const spoke = x === 0 || y === 0 || Math.abs(x) === Math.abs(y);
       if (r <= 1.5) add(x, y + 8, 0, 'white');
       else if (r > 2.6 && r <= 3.7) add(x, y + 8, 0, 'ice');
-      else if (r > 5.2 && r <= 6.3) add(x, y + 8, 0, 'steel');
-      else if (r > 3.7 && r <= 5.2 && spoke) add(x, y + 8, 0, 'gold');
+      else if (r > 4.9 && r <= 6.4) add(x, y + 8, 0, 'steel');
+      else if (r > 1.5 && r <= 4.9 && spoke) add(x, y + 8, 0, 'gold');
     }
   }
   for (let x = -4; x <= 4; x++) {
