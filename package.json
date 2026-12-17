@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "assets": "node scripts/copy-mediapipe.mjs",
-    "predev": "npm run assets",
+    "predev": "pnpm assets",
     "dev": "vite",
-    "prebuild": "npm run assets",
+    "prebuild": "pnpm assets",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
@@ -17,7 +17,7 @@
     "@fontsource-variable/saira": "^5.3.1",
     "@mediapipe/tasks-vision": "^1.4.0",
     "@react-three/fiber": "^9.8.2",
-    "lucide-react": "^1.93.0",
+    "lucide-react": "^1.91.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0",
@@ -32,5 +32,6 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
-  }
+  },
+  "packageManager": "pnpm@11.22.0"
 }
