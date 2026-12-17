@@ -10,7 +10,7 @@ import {
   type Voxels,
 } from './structure';
 
-const STORAGE_KEY = 'hand-build:structure';
+const STORAGE_KEY = 'pinchcraft:structure';
 const HISTORY_LIMIT = 200;
 
 interface StructureState {

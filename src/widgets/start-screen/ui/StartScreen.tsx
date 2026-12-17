@@ -14,7 +14,7 @@ export function StartScreen({ onSkipCamera }: { onSkipCamera: () => void }) {
 
   return (
     <section className={css.screen}>
-      <h1>Hand Build</h1>
+      <h1>Pinchcraft</h1>
       <p className={css.lead}>Dựng khối 3D giữa không trung bằng tay không.</p>
       {loading ? (
         <div className={css.loading} role="status">

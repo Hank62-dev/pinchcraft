@@ -7,7 +7,7 @@ export function StatusReadout() {
   return (
     <>
       <header className={css.top}>
-        <span className={css.mark}>Hand Build</span>
+        <span className={css.mark}>Pinchcraft</span>
         <Tracking />
       </header>
       <Dimensions />

@@ -10,7 +10,7 @@ export function saveFile() {
 export async function openFile(file: File) {
   const voxels = deserialize(await file.text());
   if (!voxels) {
-    notify('File này không phải công trình Hand Build.', 'error');
+    notify('File này không phải công trình Pinchcraft.', 'error');
     return;
   }
   useStructure.getState().replaceAll(voxels);
@@ -77,7 +77,7 @@ function download(blob: Blob, extension: string) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `hand-build-${new Date().toISOString().slice(0, 10)}.${extension}`;
+  a.download = `pinchcraft-${new Date().toISOString().slice(0, 10)}.${extension}`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

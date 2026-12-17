@@ -47,7 +47,7 @@ describe('structure', () => {
     const v = sampleStructure();
     expect([...v.values()].every(inBounds)).toBe(true);
     expect(deserialize(serialize(v))).toEqual(v);
-    const wrap = (row: string) => `{"format":"hand-build/1","voxels":[${row}]}`;
+    const wrap = (row: string) => `{"format":"pinchcraft/1","voxels":[${row}]}`;
     for (const bad of ['', '{}', '[]', 'null', wrap('[0,0,0,"hồng"]'), wrap('[999,0,0,"ice"]'), wrap('7')]) {
       expect(deserialize(bad)).toBeNull();
     }

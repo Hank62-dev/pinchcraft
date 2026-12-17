@@ -99,7 +99,7 @@ export function measure(voxels: Voxels): Vec3 {
   return size;
 }
 
-const FORMAT = 'hand-build/1';
+const FORMAT = 'pinchcraft/1';
 
 export const serialize = (voxels: Voxels): string =>
   JSON.stringify({ format: FORMAT, voxels: [...voxels.values()].map((v) => [v.x, v.y, v.z, v.color]) });
