@@ -1,8 +1,9 @@
 import { clamp, distance3, type Vec3 } from '@/shared/lib';
 import type { Gesture } from './types';
 
-const PINCH_ON = 0.3;
-const PINCH_OFF = 0.45;
+// Đo trên ảnh thật: tay khép hờ khoảng 0.37, chạm hẳn dưới 0.2.
+const PINCH_ON = 0.26;
+const PINCH_OFF = 0.42;
 const CURLED = 0.62;
 const EXTENDED = 0.82;
 
