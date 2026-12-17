@@ -1,0 +1,116 @@
+.screen {
+  position: fixed;
+  left: clamp(20px, 6vw, 110px);
+  right: 20px;
+  bottom: clamp(32px, 14vh, 150px);
+  max-width: 620px;
+  pointer-events: none;
+}
+.screen > * {
+  animation: rise 520ms var(--ease-out) both;
+}
+.screen > :nth-child(2) {
+  animation-delay: 90ms;
+}
+.screen > :nth-child(n + 3) {
+  animation-delay: 180ms;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.screen h1 {
+  font-size: clamp(50px, 7.4vw, 112px);
+  font-weight: 250;
+  font-stretch: 125%;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  margin-left: -0.05em;
+}
+.lead {
+  margin-top: 22px;
+  max-width: 24ch;
+  font-size: clamp(18px, 1.7vw, 23px);
+  color: var(--ice);
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.actions button {
+  pointer-events: auto;
+  min-height: 54px;
+  padding: 0 28px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 27px;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+.actions button:active {
+  transform: scale(0.97);
+}
+.primary {
+  background: var(--ice);
+  color: #04202e;
+  box-shadow: 0 0 34px rgb(143 227 255 / 0.35);
+}
+.secondary {
+  background: rgb(6 24 36 / 0.7);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+@media (hover: hover) {
+  .primary:hover {
+    background: var(--white);
+    box-shadow: 0 0 46px rgb(143 227 255 / 0.55);
+  }
+  .secondary:hover {
+    background: rgb(20 58 80 / 0.8);
+  }
+}
+
+.note {
+  margin-top: 18px;
+  font-size: 15px;
+  color: var(--ice-soft);
+}
+.error {
+  margin-top: 24px;
+  max-width: 40ch;
+  color: var(--red);
+}
+
+.loading {
+  margin-top: 36px;
+  min-height: 92px;
+  color: var(--ice-soft);
+}
+.track {
+  position: relative;
+  height: 3px;
+  max-width: 360px;
+  margin-bottom: 14px;
+  background: var(--line);
+  overflow: hidden;
+}
+.track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ice);
+  transform-origin: left;
+  transform: scaleX(0.25);
+  transition: transform 500ms var(--ease-in-out);
+}
+.track[data-step='model']::after {
+  transform: scaleX(0.7);
+}
