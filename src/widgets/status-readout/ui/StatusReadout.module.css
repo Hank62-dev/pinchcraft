@@ -1,0 +1,126 @@
+.top {
+  position: fixed;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: calc(14px + env(safe-area-inset-top)) var(--edge) 28px;
+  background: linear-gradient(rgb(3 9 15 / 0.7), transparent);
+  pointer-events: none;
+  z-index: 10;
+}
+.mark {
+  font-size: 22px;
+  font-weight: 300;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.tracking {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 15px;
+  color: var(--ice-soft);
+}
+.state::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 9px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--ice-soft);
+  transition: background-color 150ms ease;
+}
+.state[data-live='true'] {
+  color: var(--white);
+}
+.state[data-live='true']::before {
+  background: var(--ice);
+  box-shadow: 0 0 10px var(--ice);
+}
+.tracking button {
+  pointer-events: auto;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  color: var(--white);
+  background: rgb(6 24 36 / 0.7);
+  box-shadow: inset 0 0 0 1px var(--line);
+  white-space: nowrap;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 150ms ease;
+}
+.tracking button:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .tracking button:hover {
+    background: rgb(20 58 80 / 0.85);
+  }
+}
+
+.dimensions {
+  position: fixed;
+  right: var(--edge);
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: end;
+  align-items: baseline;
+  gap: 0 10px;
+  text-align: right;
+  pointer-events: none;
+  text-shadow: 0 0 10px var(--void);
+}
+.dimensions dt {
+  order: 1;
+  font-size: 15px;
+  color: var(--ice-soft);
+  text-align: left;
+}
+.dimensions dd {
+  font-size: 20px;
+}
+.dimensions dt:nth-of-type(1) {
+  order: 2;
+}
+.dimensions dd:nth-of-type(1) {
+  order: 1;
+}
+.dimensions dt:nth-of-type(2) {
+  order: 4;
+}
+.dimensions dd:nth-of-type(2) {
+  order: 3;
+}
+.dimensions .count {
+  font-size: 52px;
+  font-weight: 250;
+  line-height: 1;
+}
+
+@media (max-width: 1080px) {
+  .dimensions {
+    top: 78px;
+    bottom: auto;
+  }
+  .dimensions .count {
+    font-size: 34px;
+  }
+}
+@media (max-width: 720px) {
+  .rate {
+    display: none;
+  }
+  .tracking {
+    gap: 12px;
+    font-size: 14px;
+  }
+  .mark {
+    font-size: 18px;
+  }
+}
