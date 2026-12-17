@@ -6,8 +6,8 @@ const POSES: Record<Gesture, { thumb: string; fingers: [Finger, Finger, Finger, 
   open: { thumb: '24,50 14,42 7,34', fingers: ['up', 'up', 'up', 'up'] },
   rest: { thumb: '24,50 15,42 13,32', fingers: ['bent', 'bent', 'bent', 'bent'] },
   pinch: { thumb: '24,50 13,42 11,29', fingers: ['bent', 'up', 'up', 'up'] },
-  point: { thumb: '24,50 20,42 30,39', fingers: ['up', 'down', 'down', 'down'] },
-  fist: { thumb: '24,50 20,42 32,40', fingers: ['down', 'down', 'down', 'down'] },
+  point: { thumb: '24,50 18,44 20,38', fingers: ['up', 'down', 'down', 'down'] },
+  fist: { thumb: '24,50 18,44 20,38', fingers: ['down', 'down', 'down', 'down'] },
 };
 
 const KNUCKLES = [[23, 33], [31, 31], [39, 32], [46, 36]] as const;
@@ -20,7 +20,7 @@ function finger(i: number, pose: Finger): string {
   const lean = LEAN[i]!;
   if (pose === 'up') return `${x},${y} ${x + lean / 2},${y - len / 2} ${x + lean},${y - len}`;
   if (pose === 'bent') return `${x},${y} ${x - 4},${y - 12} ${x - 11},${y - 6}`;
-  return `${x},${y} ${x},${y - 8} ${x + 2},${y + 5}`;
+  return `${x},${y} ${x},${y + 13}`;
 }
 
 /** Hình bàn tay dạng khung xương, cùng ngôn ngữ với HUD vẽ lên tay thật. */
