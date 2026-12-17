@@ -1,0 +1,178 @@
+/* Tâm mặt số nằm ngoài mép trái. Mỗi nút được đẩy ra theo bán kính rồi xoay ngược lại cho thẳng. */
+.dial {
+  position: fixed;
+  left: -118px;
+  top: 50%;
+  width: 0;
+  height: 0;
+  z-index: 20;
+}
+.rings {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  left: -400px;
+  top: -400px;
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  pointer-events: none;
+}
+.rings circle:first-child {
+  fill: rgb(4 18 28 / 0.55);
+}
+.rings circle:nth-child(2) {
+  stroke: rgb(4 18 28 / 0.5);
+  stroke-width: 109;
+  r: 207px;
+}
+.ticks {
+  stroke: rgb(143 227 255 / 0.45);
+  stroke-width: 8;
+  stroke-dasharray: 0.16 1.84;
+}
+.needle {
+  stroke: var(--gold);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition:
+    transform 280ms var(--ease-in-out),
+    stroke 150ms ease;
+}
+.needle[data-erase='true'] {
+  stroke: var(--red);
+}
+
+.tool,
+.color {
+  position: absolute;
+  left: calc(var(--size) / -2);
+  top: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border-radius: 50%;
+  transform: rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a))) scale(var(--s, 1));
+  transition:
+    transform 160ms var(--ease-out),
+    color 150ms ease,
+    opacity 150ms ease;
+}
+.tool:active,
+.color:active {
+  --s: 0.95;
+}
+
+.tool {
+  --size: 84px;
+  --r: 207px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ice-soft);
+}
+.tool[aria-pressed='true'] {
+  color: var(--white);
+}
+
+.color {
+  --size: 48px;
+  --r: 306px;
+}
+.color::before {
+  content: '';
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 45%, transparent);
+}
+.color::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity 150ms ease,
+    transform 160ms var(--ease-out);
+}
+.color[aria-pressed='true']::after {
+  opacity: 1;
+  transform: none;
+}
+.colors {
+  transition: opacity 150ms ease;
+}
+.colors[data-off='true'] {
+  opacity: 0.45;
+}
+
+.tool[data-air-hover],
+.color[data-air-hover] {
+  --s: 1.12;
+  color: var(--gold);
+}
+@media (hover: hover) {
+  .tool:hover {
+    color: var(--white);
+  }
+  .color:hover {
+    --s: 1.1;
+  }
+}
+
+@media (max-height: 640px) and (min-width: 721px) {
+  .dial {
+    scale: 0.8;
+  }
+}
+
+/* Màn hẹp: mặt số duỗi thành hai hàng phía trên thanh lệnh. */
+@media (max-width: 720px) {
+  .dial {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    width: auto;
+    height: auto;
+    padding: 24px 12px 4px;
+    background: linear-gradient(transparent, rgb(3 9 15 / 0.75) 40%);
+  }
+  .rings {
+    display: none;
+  }
+  .tools,
+  .colors {
+    display: flex;
+    justify-content: center;
+  }
+  .tools {
+    gap: 8px;
+  }
+  .tool,
+  .color {
+    position: relative;
+    left: 0;
+    top: 0;
+    transform: scale(var(--s, 1));
+  }
+  .tool {
+    width: auto;
+    height: 48px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 24px;
+  }
+  .tool[aria-pressed='true'] {
+    box-shadow: inset 0 0 0 1.5px var(--gold);
+  }
+}
