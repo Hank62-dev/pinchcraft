@@ -1,0 +1,23 @@
+.feed {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 75% 65% at 50% 58%, #0d2c40 0%, #061522 48%, var(--void) 100%);
+}
+.feed video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  filter: grayscale(0.75) brightness(0.85) contrast(1.1);
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+}
+.feed[data-live='true'] video {
+  opacity: 1;
+}
+.feed::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgb(9 42 64 / 0.22) 30%, rgb(3 9 15 / 0.86) 100%);
+}
